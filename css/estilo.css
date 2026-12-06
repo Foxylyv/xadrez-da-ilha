@@ -177,3 +177,34 @@ button, select, input { font-family: inherit; }
 #promo-opcoes button { width: 150px; height: 170px; padding: 6px; display: flex; flex-direction: column; align-items: center; font-size: 20px; }
 #promo-opcoes svg { width: 120px; height: 120px; }
 #janela-promo { width: 760px; }
+
+/* ---------- tela em pé (celular): tudo em coluna ---------- */
+/* o JS liga body.retrato e dá ao palco 900 de largura e a altura da tela */
+body.retrato #palco {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 22px 25px 28px;
+}
+body.retrato #fundo { object-fit: cover; object-position: 22% center; }
+body.retrato #painel { display: contents; }
+/* sem o painel, os filhos precisam ser posicionados para ficar por cima da imagem de fundo */
+body.retrato #placar, body.retrato #botoes, body.retrato #tutorial-botoes, body.retrato #lances { position: relative; }
+body.retrato #painel h1 { order: 0; position: relative; font-size: 58px; align-self: flex-start; }
+body.retrato #fala { order: 1; width: 100%; min-height: 0; }
+body.retrato #fala::after { display: none; }
+body.retrato #fala-texto { font-size: 32px; }
+body.retrato #placar { order: 2; width: 100%; font-size: 26px; }
+body.retrato #barra-topo { order: 3; }
+body.retrato #moldura { order: 4; flex: none; }
+body.retrato #barra-base { order: 5; }
+body.retrato #botoes, body.retrato #tutorial-botoes { order: 6; width: 100%; justify-content: center; gap: 12px; }
+body.retrato #painel button { font-size: 30px; padding: 8px 18px; }
+body.retrato #lances { order: 7; width: 100%; columns: 3; font-size: 24px; flex: 0 1 auto; min-height: 0; max-height: none; }
+body.retrato #barra-topo, body.retrato #barra-base, body.retrato #moldura { position: relative; left: auto; top: auto; flex: none; }
+body.retrato .barra { font-size: 30px; }
+body.retrato .janela { width: 840px; max-height: calc(100% - 40px); }
+body.retrato .janela h2 { font-size: 58px; }
+body.retrato .janela button.grande { font-size: 34px; }
+body.retrato .janela button.grande small { font-size: 25px; }
+body.retrato .opcao, body.retrato .janela .linha { font-size: 27px; }
+body.retrato #lista-licoes { grid-template-columns: 1fr; }
+body.retrato #lista-licoes button { font-size: 30px; }

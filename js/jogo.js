@@ -34,9 +34,23 @@
   // ---------------- palco escalado ----------------
   const palco = $('#palco');
   let escala = 1;
+  // Tela deitada: palco 1920x1080. Tela em pé (celular): palco de 900 de largura,
+  // com altura que acompanha a tela, e o CSS (body.retrato) empilha tudo em coluna.
+  const RETRATO_LARGURA = 900, RETRATO_ALTURA_MIN = 1450;
   function ajustarPalco() {
-    escala = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    palco.style.transform = `translate(${-960 * escala}px, ${-540 * escala}px) scale(${escala})`;
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const retrato = vh > vw;
+    document.body.classList.toggle('retrato', retrato);
+    let w, h;
+    if (retrato) {
+      escala = Math.min(vw / RETRATO_LARGURA, vh / RETRATO_ALTURA_MIN);
+      w = RETRATO_LARGURA; h = Math.max(RETRATO_ALTURA_MIN, vh / escala);
+    } else {
+      escala = Math.min(vw / 1920, vh / 1080);
+      w = 1920; h = 1080;
+    }
+    palco.style.width = w + 'px'; palco.style.height = h + 'px';
+    palco.style.transform = `translate(${-w / 2 * escala}px, ${-h / 2 * escala}px) scale(${escala})`;
   }
   window.addEventListener('resize', ajustarPalco);
   ajustarPalco();
