@@ -6,6 +6,10 @@ Jogo de xadrez completo para o navegador, ambientado numa ilha que fica nas cost
 
 ![Tela de jogo](screenshots/partida.jpg)
 
+No celular em pé, a tela vira uma coluna com o tabuleiro grande:
+
+<img src="screenshots/celular.jpg" alt="Jogo no celular" width="260">
+
 ## Linguagens e tecnologias
 
 | | Uso |
